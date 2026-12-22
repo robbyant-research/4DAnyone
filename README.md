@@ -21,7 +21,7 @@
 ## Installation
 
 ```bash
-git clone https://github.com/ant-research/4DAnyone.git
+git clone https://github.com/robbyant-research/4DAnyone.git
 cd 4DAnyone
 git submodule update --init third_party/GVHMR
 
