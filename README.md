@@ -196,11 +196,15 @@ We provide a compact 4DGS training and viewer implementation. See the [4DGS guid
 If you find 4DAnyone useful or interesting, please cite our work and consider giving the repository a star ⭐:
 
 ```bibtex
-@article{jin2026fdanyone,
+@inproceedings{jin2026fdanyone,
   title={4DAnyone: Create Anyone in 4D from a Casual Monocular Video},
   author={Jin, Yudong and Xie, Tao and Zhang, Qihang and Shen, Zehong and Xu, Zhen and Shen, Yujun and Bao, Hujun and Zhou, Xiaowei and Xu, Yinghao},
-  journal={arXiv preprint arXiv:2608.20335},
+  booktitle={Proceedings of the SIGGRAPH Asia 2026 Conference Papers},
+  pages={1--11},
   year={2026},
-  url={https://arxiv.org/abs/2608.20335}
+  publisher={Association for Computing Machinery},
+  address={New York, NY, USA},
+  doi={10.1145/3829340.3842274},
+  url={https://doi.org/10.1145/3829340.3842274}
 }
 ```
