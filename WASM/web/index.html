@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>4DGS Player</title>
+<style>
+  :root { color-scheme: dark; --ink: #f2f2f2; --dim: #9a9a9a; --panel: rgba(18, 18, 18, 0.72); --line: rgba(255, 255, 255, 0.14); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: var(--ink);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .panel { position: fixed; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #stats { top: max(10px, env(safe-area-inset-top)); left: 10px; padding: 8px 10px; font-variant-numeric: tabular-nums;
+    white-space: pre; color: var(--dim); pointer-events: none; }
+  #stats b { color: var(--ink); font-weight: 600; }
+  #options { top: max(10px, env(safe-area-inset-top)); right: 10px; padding: 8px 10px; display: grid;
+    grid-template-columns: auto auto; gap: 6px 8px; align-items: center; }
+  #options label { color: var(--dim); }
+  select, button { font: inherit; color: var(--ink); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 8px; }
+  button { cursor: pointer; }
+  #bar { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); padding: 8px 10px; display: flex;
+    gap: 10px; align-items: center; }
+  #play { width: 40px; height: 32px; padding: 0; font-size: 15px; }
+  #seek { flex: 1; min-width: 0; accent-color: #fff; }
+  #clock { font-variant-numeric: tabular-nums; color: var(--dim); min-width: 92px; text-align: right; }
+  #overlay { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px;
+    background: rgba(0, 0, 0, 0.6); }
+  #overlay[hidden] { display: none; }
+  #message { max-width: 520px; font-size: 15px; white-space: pre-line; }
+  #progress { width: min(320px, 70vw); height: 4px; margin: 14px auto 0; background: var(--line); border-radius: 2px; overflow: hidden; }
+  #progress i { display: block; height: 100%; width: 0; background: #fff; }
+  @media (max-width: 560px) { #options { grid-template-columns: auto; } #options label { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="stats" class="panel"></div>
+<div id="options" class="panel">
+  <label for="sh">View-dependent colour</label>
+  <select id="sh" title="Spherical-harmonic degree"></select>
+  <label for="scale">Resolution</label>
+  <select id="scale">
+    <option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option>
+    <option value="1.5">150%</option><option value="2">200%</option>
+  </select>
+  <label for="background">Background</label>
+  <select id="background"><option value="0">Black</option><option value="0.5">Gray</option><option value="1">White</option></select>
+  <label for="file">Model</label>
+  <button id="open">Open .npz</button>
+  <input id="file" type="file" accept=".npz" hidden>
+</div>
+<div id="bar" class="panel">
+  <button id="play" aria-label="Play or pause">❚❚</button>
+  <input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Frame">
+  <span id="clock"></span>
+</div>
+<div id="overlay"><div><div id="message">Loading…</div><div id="progress"><i></i></div></div></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
